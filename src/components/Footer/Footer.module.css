@@ -1,0 +1,153 @@
+.footer1 {
+  background-color: white;
+  color: #0352AD;
+  padding: 40px 0;
+  border-top: 1px solid #f0f0f0;
+}
+
+.container1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* было align-items: center, меняем на start для лучшего вида */
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.left1 {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo1 {
+  width: 50px;
+  height: 50px;
+}
+
+.copy1 {
+  margin: 0;
+  font-size: 14px;
+  color: #0352AD;
+  opacity: 0.8;
+}
+
+/* ========================================================== */
+/* ===================== НОВЫЕ СТИЛИ ======================== */
+/* ========================================================== */
+.navigation1 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.navTitle1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0352AD;
+  margin: 0 0 5px 0;
+  opacity: 0.9;
+}
+
+.navLink1 {
+  color: #0352AD;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.navLink1:hover {
+  opacity: 0.7;
+  text-decoration: underline; /* Добавим подчеркивание при наведении */
+}
+/* ========================================================== */
+
+.right1 {
+  display: flex;
+  gap: 15px;
+}
+
+.socialLink1 {
+  color: #0352AD;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(3, 82, 173, 0.1);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.socialLink1:hover {
+  background: #0352AD;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.socialLink1 svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .footer1 {
+    padding: 30px 0;
+  }
+  
+  .container1 {
+    flex-direction: column;
+    gap: 30px; /* Увеличим отступ между блоками на мобилке */
+    text-align: center;
+    align-items: center; /* Центрируем все блоки */
+  }
+  
+  .left1 {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .logo1 {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .copy1 {
+    font-size: 12px;
+  }
+  
+  /* Сделаем так, чтобы и навигация была по центру на мобилке */
+  .navigation1 {
+    text-align: center;
+  }
+
+  .socialLink1 {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .socialLink1 svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .right1 {
+    gap: 10px;
+  }
+  
+  .socialLink1 {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .socialLink1 svg {
+    width: 18px;
+    height: 18px;
+  }
+}

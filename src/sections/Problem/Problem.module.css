@@ -1,0 +1,252 @@
+.problem {
+  background-color: #3894FF;
+  padding: 40px 0;
+  position: relative;
+  /* БЫЛО: overflow: hidden; */
+  /* СТАЛО: Убираем, чтобы маскоты могли выглядывать */
+  overflow: visible; 
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  font-family: var(--font-family-title);
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--white);
+  text-align: center;
+  margin-bottom: 60px;
+  letter-spacing: 2px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.beforeSection, .afterSection {
+  position: relative;
+}
+
+.beforeSection {
+  margin-left: 80px;
+}
+
+.afterSection {
+  margin-right: 80px;
+}
+
+.cardHeader {
+  font-family: var(--font-family-main);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--white);
+  margin: 0 0 24px 0;
+  text-align: left;
+}
+
+.cardBefore, .cardAfter {
+  border-radius: 20px;
+  padding: 32px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.cardBefore { 
+  background: rgba(255, 41, 169, 0.537);
+}
+
+.cardAfter { 
+  background: rgba(135, 255, 159, 0.451);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.problemItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.problemItem:last-child {
+  border-bottom: none;
+}
+
+.itemText { 
+  color: var(--white);
+  flex: 1;
+}
+
+.itemTitle { 
+  font-weight: 700; 
+  font-size: 18px;
+  display: block; 
+  margin-bottom: 4px;
+}
+
+.itemSubtitle { 
+  font-size: 14px; 
+  opacity: 0.8;
+  line-height: 1.4;
+}
+
+.iconWrapperCross {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: #ff5d9e;
+  color: var(--white);
+}
+
+.solutionItem {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+}
+
+.iconWrapperCheck {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: #4bffc3;
+  color: var(--white);
+}
+
+.solutionText {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+/* Маскоты (десктоп) */
+.mascotSad {
+  position: absolute;
+  width: 200px;
+  top: 25%;
+  left: -160px;
+  transform: translateY(-50%);
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.mascotHappy {
+  position: absolute;
+  width: 200px;
+  bottom: -40px;
+  right: -160px;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+/* 
+===================================================================
+====================== ВОТ ТУТ ГЛАВНЫЕ ИЗМЕНЕНИЯ ==================
+===================================================================
+*/
+@media (max-width: 1024px) {
+  .grid { 
+    grid-template-columns: 1fr; 
+    gap: 60px; 
+  }
+
+  .beforeSection, .afterSection {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  
+  /* БЫЛО: display: none; */
+  /* СТАЛО: Возвращаем маскотов, но пока не меняем их вид */
+  .mascotSad, .mascotHappy { 
+    display: block; 
+  }
+  
+  .title {
+    font-size: 52px;
+  }
+}
+
+@media (max-width: 768px) {
+  .title { 
+    font-size: 42px;
+    margin-bottom: 40px;
+  }
+  .cardHeader {
+    font-size: 28px;
+  }
+  .cardBefore, .cardAfter {
+    padding: 24px;
+  }
+  .problem {
+    padding: 60px 0;
+  }
+
+  /* ======================================================= */
+  /* ============= 1. ВОЗВРАЩАЕМ И СТИЛИЗУЕМ МАСКОТОВ ====== */
+  /* ======================================================= */
+  .mascotSad {
+    width: 110px; /* Уменьшаем размер */
+    bottom: -30px; /* Позиция снизу */
+    right: 5px;   /* Позиция справа */
+    /* Сбрасываем старые стили позиционирования */
+    top: auto;
+    left: auto;
+    transform: none;
+  }
+
+  .mascotHappy
+  {
+    width: 160px; /* Уменьшаем размер */
+    bottom: -10px; /* Позиция снизу */
+    right: -10px;   /* Позиция справа */
+    /* Сбрасываем старые стили позиционирования */
+    top: auto;
+    left: auto;
+    transform: none;
+  }
+  /* ======================================================= */
+  /* ============= 2. МЕНЯЕМ МЕСТАМИ КРЕСТ И ТЕКСТ ========= */
+  /* ======================================================= */
+  .problemItem {
+    /* БЫЛО: justify-content: space-between; */
+    /* СТАЛО: Прижимаем элементы к началу */
+    justify-content: flex-start;
+  }
+  
+  .itemText {
+    /* Ставим текст вторым по порядку */
+    order: 2;
+  }
+
+  .iconWrapperCross {
+    /* Ставим крестик первым по порядку */
+    order: 1;
+  }
+}

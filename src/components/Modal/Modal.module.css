@@ -1,0 +1,194 @@
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(10, 30, 60, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5000;
+  animation: fadeIn 0.3s ease-out;
+  padding: 20px;
+}
+
+.modalContainer {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+}
+
+.modal {
+  background: white;
+  border-radius: 24px;
+  padding: 30px 40px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Кнопка закрытия вынесена за пределы модального окна */
+.closeButton {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  background: white;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+.closeButton:hover {
+  background-color: #f8f9fa;
+  transform: scale(1.1);
+}
+
+.closeButton svg {
+  width: 24px;
+  height: 24px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #2C5C99;
+  margin: 0 0 10px 0;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #7A9CC6;
+  margin: 0 0 30px 0;
+  line-height: 1.5;
+}
+
+.buttonWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.storeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.storeButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.storeButton svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.storeButton div {
+  text-align: center;
+  flex: 1;
+}
+
+.storeButton span {
+  display: block;
+  font-size: 13px;
+  opacity: 0.9;
+  margin-bottom: 2px;
+}
+
+.storeButton strong {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.appStore {
+  background-color: #0352AD;
+}
+
+.googlePlay {
+  background-color: #3894FF;
+}
+
+@media (max-width: 768px) {
+  .overlay {
+    padding: 20px;
+  }
+  
+  .modalContainer {
+    max-width: 320px;
+  }
+  
+  .modal {
+    padding: 25px 20px;
+  }
+  
+  .title {
+    font-size: 22px;
+  }
+  
+  .subtitle {
+    font-size: 14px;
+  }
+  
+  .closeButton {
+    top: -8px;
+    left: -8px;
+    width: 40px;
+    height: 40px;
+  }
+  
+  .closeButton svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .storeButton {
+    padding: 14px 16px;
+    gap: 14px;
+  }
+  
+  .storeButton svg {
+    width: 26px;
+    height: 26px;
+  }
+  
+  .storeButton strong {
+    font-size: 15px;
+  }
+  
+  .storeButton span {
+    font-size: 12px;
+  }
+}

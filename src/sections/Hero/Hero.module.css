@@ -1,0 +1,266 @@
+.hero {
+  background-color: #70B2FF;
+  padding-top: 140px;
+  padding-bottom: 160px;
+  position: relative;
+  overflow: visible;
+}
+
+/* Декоративные элементы на фоне */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 85% 15%, rgba(177, 194, 255, 0.8) 0%, transparent 30%),
+    radial-gradient(circle at 25% 75%, rgba(158, 137, 255, 0.7) 0%, transparent 22%),
+    radial-gradient(circle at 75% 85%, rgba(111, 141, 246, 0.7) 0%, transparent 26%),
+    radial-gradient(circle at 95% 50%, rgba(111, 141, 246, 0.6) 0%, transparent 24%),
+    radial-gradient(circle at 45% 35%, rgba(111, 141, 246, 0.5) 0%, transparent 18%),
+    radial-gradient(circle at 55% 65%, rgba(130, 94, 228, 0.5) 0%, transparent 20%),
+    radial-gradient(circle at 35% 55%, rgba(73, 127, 255, 0.4) 0%, transparent 15%),
+    radial-gradient(circle at 35% 10%, rgba(73, 127, 255, 0.4) 0%, transparent 45%),
+    radial-gradient(circle at 65% 90%, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 10% 40%, rgba(73, 127, 255, 0.35) 0%, transparent 55%),
+    radial-gradient(circle at 90% 70%, rgba(255, 255, 255, 0.25) 0%, transparent 60%),
+    radial-gradient(circle at 45% 85%, rgba(73, 127, 255, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.28) 0%, transparent 48%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+}
+
+.content {
+  max-width: 600px;
+  color: var(--white);
+}
+
+.subtitle {
+  font-size: 18px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-family: var(--font-family-main);
+  font-weight: 900;
+  font-size: 100px;
+  margin: 0;
+  line-height: 1;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.description {
+  font-size: 20px;
+  margin-top: 20px;
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+.actions {
+  margin-top: 40px;
+  display: flex;
+  gap: 20px;
+}
+
+/* ЗУБР */
+.imageContainer {
+  position: absolute;
+  right: -50px;
+  bottom: -100px;
+  width: 700px;
+  z-index: 6;
+}
+
+.mascot {
+  width: 100%;
+  filter: drop-shadow(0px 10px 30px rgba(0, 0, 0, 0.15));
+}
+
+/* КАРТОЧКИ СТАТИСТИКИ */
+.statsWrapper {
+  position: absolute;
+  bottom: -220px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+}
+
+.statsContainer {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.statsPodium {
+  background: #E5FAFF;
+  border-radius: 56px;
+  padding: 50px 60px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.statCard {
+  border-radius: 32px;
+  color: white;
+  padding: 48px 24px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-3px);
+}
+
+.statValue {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.statLabel {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.purpleCard {
+  background: linear-gradient(135deg, #a882e5, #8E82E5);
+}
+
+.blueCard {
+  background: linear-gradient(135deg, #82c2f2, #6FACF2);
+}
+
+.pinkCard {
+  background: linear-gradient(135deg, #f08db9, #E582B6);
+}
+
+/* 
+===================================================================
+====================== АДАПТИВ (ПЛАНШЕТЫ И МОБИЛКИ) ===============
+===================================================================
+*/
+@media (max-width: 1024px) {
+  .hero {
+    /* Делаем отступ сверху побольше, чтобы компенсировать хедер, и снизу, чтобы влезли карточки */
+    padding-top: 120px;
+    padding-bottom: 250px;
+    text-align: center; /* Центрируем весь текст */
+  }
+
+  .content {
+    max-width: 100%; /* Убираем ограничение по ширине */
+  }
+
+  .description {
+    margin: 20px auto 0 auto; /* Центрируем описание */
+  }
+
+  .actions {
+    justify-content: center; /* Центрируем кнопки */
+  }
+
+  /* ПРЯЧЕМ МАСКОТА НА ПЛАНШЕТАХ И МОБИЛКАХ */
+  .imageContainer {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  /* УМЕНЬШАЕМ ЗАГОЛОВОК */
+  .title {
+    font-size: 72px; 
+    line-height: 1.1;
+  }
+
+  .description {
+    font-size: 18px;
+    max-width: 90%; /* Чтобы текст не прилипал к краям */
+  }
+  
+  /* ========================================================= */
+  /* ============= ПРАВИМ КАРТОЧКИ СТАТИСТИКИ ================ */
+  /* ========================================================= */
+  
+  .statsWrapper {
+    /* БЫЛО: bottom: -80px; */
+    /* СТАЛО: Поднимаем карточки, чтобы они были видны */
+    bottom: 40px;
+    padding: 0 15px; /* Добавляем отступы по бокам */
+  }
+  
+  .statsPodium {
+    /* БЫЛО: padding: 30px 20px; */
+    /* СТАЛО: Делаем компактнее */
+    padding: 20px;
+    border-radius: 32px;
+  }
+  
+  .statsGrid {
+    /* БЫЛО: grid-template-columns: 1fr; (Это было ошибкой) */
+    /* СТАЛО: Оставляем 3 колонки, как ты и хотел */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px; /* Сильно уменьшаем отступ между карточками */
+  }
+  
+  .statCard {
+    /* Делаем карточки компактнее */
+    padding: 24px 10px;
+    border-radius: 20px;
+  }
+
+  .statValue {
+    /* Уменьшаем цифры */
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+  
+  .statLabel {
+    /* Уменьшаем подписи */
+    font-size: 14px;
+  }
+}
+
+/* Дополнительные правки для самых маленьких экранов */
+@media (max-width: 480px) {
+  .hero {
+    padding-bottom: 220px;
+  }
+
+  .title {
+    font-size: 56px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .actions {
+    flex-direction: column; /* Ставим кнопки друг под друга */
+    align-items: center;
+    gap: 15px;
+  }
+
+  .statValue {
+    font-size: 26px;
+  }
+
+  .statLabel {
+    font-size: 12px;
+    line-height: 1.1; /* Уплотняем текст */
+  }
+}

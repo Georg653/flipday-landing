@@ -1,0 +1,220 @@
+.adventures {
+  background-color: #E5FAFF;
+  margin-top: 0;
+  padding-top: 280px;
+  padding-bottom: 80px;
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* СТИЛИ ДЛЯ ФОНОВЫХ ЛИНИЙ-ЗАВИТУШЕК */
+.swirl {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.swirl1 {
+  top: 15%;
+  left: -50%;
+  width: 150%;
+  height: auto;
+  z-index: 0;
+  max-width: none;
+}
+
+.swirl2 {
+  bottom: 8%;
+  right: -50%;
+  width: 150%;
+  height: auto;
+  transform: scale(-1, -1);
+  z-index: 0;
+  max-width: none;
+}
+
+/* ЗАГОЛОВОК СЕКЦИИ */
+.title {
+  font-family: var(--font-family-title);
+  font-size: 48px;
+  color: var(--title-blue);
+  margin-bottom: 40px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 600px 380px;
+  gap: 25px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2;
+  justify-content: center;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 20px;
+}
+
+/* СТИЛИ ДЛЯ КАРТОЧЕК */
+.card {
+  background-color: var(--white);
+  border-radius: 24px;
+  padding: 30px;
+  text-align: left;
+  border: 1px solid #EAF2F5;
+  box-shadow: 0 20px 50px rgba(20, 80, 160, 0.1);
+  transition: all 0.3s ease;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 60px rgba(20, 80, 160, 0.15);
+}
+
+.cardTitle {
+  font-family: var(--font-family-title);
+  font-size: 38px;
+  color: var(--link-blue);
+  margin: 0 0 18px 0;
+}
+
+.cardText {
+  font-family: var(--font-family-main);
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--title-blue);
+  margin: 0;
+}
+
+/* БЛОК ДЛЯ НИЖНЕГО ТЕКСТА */
+.subtextWrapper {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.subtext {
+  display: inline-block;
+  background-color: var(--white);
+  border-radius: 20px;
+  padding: 28px 50px;
+  box-shadow: 0 20px 50px rgba(20, 80, 160, 0.1);
+  width: 100%;
+  max-width: 900px;
+  min-height: 75px;
+}
+
+.subtext p {
+  margin: 7px 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--link-blue);
+  line-height: 1.6;
+}
+
+/* Адаптив для планшетов */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 450px 300px;
+    gap: 20px;
+    padding: 0 15px;
+  }
+  
+  .cardTitle {
+    font-size: 32px;
+  }
+  
+  .cardText {
+    font-size: 17px;
+  }
+  
+  .subtext {
+    max-width: 700px;
+    padding: 22px 40px;
+  }
+}
+
+/* 
+===================================================================
+====================== ВОТ ТУТ ВСЕ ИЗМЕНЕНИЯ ======================
+===================================================================
+*/
+@media (max-width: 768px) {
+  .adventures {
+    /* БЫЛО: padding-top: 240px; */
+    /* СТАЛО: Резко уменьшаем отступ сверху */
+    padding-top: 12px;
+    padding-bottom: 60px; /* И снизу тоже делаем поменьше */
+  }
+  
+  .title {
+    /* БЫЛО: font-size: 36px; margin-bottom: 25px; */
+    /* СТАЛО: Уменьшаем и заголовок, и отступ под ним */
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    /* БЫЛО: gap: 12px; */
+    /* СТАЛО: Чуть больше расстояние между карточками */
+    gap: 15px;
+    padding: 0 15px;
+    margin-bottom: 30px; /* Уменьшаем отступ под карточками */
+  }
+  
+  .card {
+    /* БЫЛО: min-height: 130px; padding: 22px; */
+    /* СТАЛО: Убираем высоту и уменьшаем паддинги, карточка станет короче */
+    min-height: auto;
+    padding: 20px;
+  }
+  
+  .cardTitle {
+    /* БЫЛО: font-size: 28px; */
+    /* СТАЛО: Чуть меньше заголовок карточки */
+    font-size: 26px;
+    margin-bottom: 10px; /* Уменьшаем отступ */
+  }
+  
+  .cardText {
+    font-size: 16px;
+    line-height: 1.5; /* Уплотняем текст */
+  }
+  
+  .subtextWrapper {
+    padding: 0 15px;
+  }
+  
+  .subtext {
+    padding: 20px;
+    min-height: auto;
+  }
+  
+  .subtext p {
+    font-size: 15px;
+  }
+  
+  /* Стили для завихрений остаются без изменений */
+  .swirl {
+    opacity: 0.3;
+  }
+  .swirl1, .swirl2 {
+    width: 160%;
+  }
+  .swirl1 { left: -60%; }
+  .swirl2 { right: -60%; }
+}

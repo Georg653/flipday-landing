@@ -1,0 +1,53 @@
+/* ИЗМЕНЕНО: Возвращаем Dela Gothic One */
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Montserrat:wght@500;700;800;900&display=swap');
+
+:root {
+  /* ...старые цвета... */
+  --primary-blue: #70B2FF;
+  --primary-blue-button: #005BC6;
+  --white: #FFFFFF;
+  --purple: #8E82E5;
+  --pink: #E582B6;
+  --light-blue-cards: #6FACF2;
+  --grey-text: #8A8A8A;
+  
+  /* НОВЫЕ ЦВЕТА ДЛЯ ЭТОЙ СЕКЦИИ */
+  --title-blue: #274C77;
+  --link-blue: #4279B9;
+
+  /* ШРИФТЫ */
+  --font-family-main: 'Montserrat', sans-serif;
+  --font-family-title: 'Dela Gothic One', cursive; /* <-- ВОТ ОН */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-main);
+  background-color: var(--white);
+  color: #2C3E50;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 
+ ===================================================================
+ ===================== ДОБАВЬ ЭТОТ ФРАГМЕНТ ========================
+ ===================================================================
+*/
+html {
+  /* Вот это свойство включает магию плавной прокрутки */
+  scroll-behavior: smooth;
+
+  /* А это — компенсация высоты хедера.
+     Без него заголовок "Приключения" при скролле спрячется ПОД хедер.
+     Можешь поменять 100px, если нужно больше или меньше отступа. */
+  scroll-padding-top: 100px; 
+}

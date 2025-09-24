@@ -1,0 +1,338 @@
+.rewards {
+  background: linear-gradient(180deg, #E5FAFF 0%, #D0E8FF 40%, #C8DDFF 100%);
+  padding: 10px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.rewards::before {
+  content: '';
+  position: absolute;
+  top: 70%;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background-image: 
+    radial-gradient(circle 60px at 25% 80%, rgba(188, 194, 255, 0.4) 0%, transparent 70%),
+    radial-gradient(circle 80px at 75% 90%, rgba(208, 229, 254, 0.5) 0%, transparent 75%),
+    radial-gradient(circle 50px at 10% 95%, rgba(188, 194, 255, 0.3) 0%, transparent 65%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 450px 1fr;
+  gap: 80px;
+  align-items: start;
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+/* ЛЕВАЯ КОЛОНКА */
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  position: relative;
+}
+
+.title {
+  font-family: 'Dela Gothic One', var(--font-family-main);
+  font-size: 64px;
+  font-weight: 400;
+  color: #2C5C99;
+  text-align: left;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.mascot {
+  width: 350px;
+  height: auto;
+  margin-left: 40px;
+  z-index: 8;
+}
+
+.progressCard {
+  background: #e8f2ff;
+  border: 2px solid #62AAFF;
+  border-radius: 20px;
+  padding: 30px;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  margin-top: -50px;
+}
+
+.progressTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #4A90C2;
+  margin: 0 0 20px 0;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.levelCircle {
+  background: #3762ab;
+  color: var(--white);
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.progressInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.progressLabel {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2C5C99;
+  margin: 0 0 8px 0;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: #E5F2FF;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #2780d4, #5eb7f8);
+  border-radius: 4px;
+}
+
+.xpText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #7A9CC6;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.achievementsRow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.achievementsIcon {
+  background: #F0F5FF;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.achievementsText {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #7A9CC6;
+}
+
+.achievementsText .bold {
+  font-weight: 700;
+  color: #2C5C99;
+  display: block;
+}
+
+/* ПРАВАЯ КОЛОНКА - СЕТКА 2x3 */
+.rightColumn {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 20px;
+  height: fit-content;
+}
+
+.rewardCard {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 24px;
+  position: relative;
+  box-shadow: 0 8px 25px rgba(44, 92, 153, 0.08);
+  transition: all 0.3s ease;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.rewardCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(44, 92, 153, 0.12);
+}
+
+.rewardCard:nth-child(1) { background: #f2fbff; }
+.rewardCard:nth-child(2) { background: #eef4ff; }
+.rewardCard:nth-child(3) { background: #F2F3FF; }
+.rewardCard:nth-child(4) { background: #F8F4FF; }
+.rewardCard:nth-child(5) { background: #F9F2FB; }
+.rewardCard:nth-child(6) { background: #FDF2F6; }
+
+.pill {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.pillLegkiy { background: #73B3FF; }
+.pillSredniy { background: #3B6EFF; }
+.pillSlozhnyy { background: #489BFF; }
+.pillEkspert { background: #73B3FF; }
+.pillMaster { background: #0352AD; }
+.pillLegenda { background: #6C03AD; }
+
+.iconWrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.iconLegkiy { background: #73B3FF; }
+.iconSredniy { background: #3B6EFF; }
+.iconSlozhnyy { background: #489BFF; }
+.iconEkspert { background: #73B3FF; }
+.iconMaster { background: #0352AD; }
+.iconLegenda { background: #6C03AD; }
+
+.cardContent {
+  text-align: left;
+}
+
+.cardTitle {
+  font-size: 20px;
+  font-weight: 800;
+  color: #2C5C99;
+  margin: 0 0 6px 0;
+  line-height: 1.2;
+}
+
+.cardSubtitle {
+  font-size: 18px;
+  color: #7A9CC6;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* 
+===================================================================
+====================== ВОТ ЗДЕСЬ ВСЯ МАГИЯ АДАПТИВА ===============
+===================================================================
+*/
+/* ... весь остальной код файла ... */
+
+
+/* 
+===================================================================
+====================== АДАПТИВ (ПЛАНШЕТЫ И МОБИЛКИ) ===============
+===================================================================
+*/
+@media (max-width: 1024px) {
+  /* ... стили для планшетов ... */
+  .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 0 20px;
+  }
+  
+  .leftColumn {
+    align-items: center;
+  }
+  
+  .title {
+    font-size: 48px;
+    text-align: center;
+  }
+
+  .mascot {
+    width: 280px;
+    margin-left: 0;
+  }
+  
+  .rightColumn {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .rewardCard {
+    aspect-ratio: auto;
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .rewards {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .title {
+    font-size: 42px;
+  }
+
+  .mascot {
+    width: 250px;
+  }
+
+  .rightColumn {
+    grid-template-columns: 1fr;
+  }
+
+  .rewardCard {
+    aspect-ratio: auto;
+    min-height: auto;
+    padding: 20px;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .cardTitle {
+    font-size: 18px;
+  }
+
+  .cardSubtitle {
+    font-size: 16px;
+  }
+  
+  /* ======================================================= */
+  /* ============= ВОТ ЭТО НУЖНО ДОБАВИТЬ ================== */
+  /* ================================= Прячем карточки ===== */
+  .hideOnMobile {
+    display: none;
+  }
+}
